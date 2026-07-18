@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111c">
+  <title>Apex One Tower Pro</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <header class="topbar glass">
+    <div>
+      <div class="eyebrow">INTERACTIVE BIM CONCEPT</div>
+      <h1>APEX ONE TOWER PRO</h1>
+      <p>Rotate · Zoom · Select floors · Reveal systems</p>
+    </div>
+    <button id="resetCamera" class="icon-btn">↻</button>
+  </header>
+
+  <aside id="floorRail" class="floor-rail glass"></aside>
+
+  <section class="system-panel glass">
+    <div class="eyebrow">MODEL LAYERS</div>
+    <div class="system-grid">
+      <button id="layerArchitecture" class="layer-btn active"><span>▦</span>Architecture</button>
+      <button id="layerStructure" class="layer-btn"><span>⌗</span>Structure</button>
+      <button id="layerMEP" class="layer-btn"><span>≈</span>MEP</button>
+      <button id="layerFurniture" class="layer-btn active"><span>▰</span>Furniture</button>
+    </div>
+  </section>
+
+  <section id="floorCard" class="floor-card glass">
+    <div>
+      <div class="eyebrow">SELECTED LEVEL</div>
+      <h2 id="floorName">Ground Floor</h2>
+      <p id="floorUse">Grand lobby · Reception · Retail · Lounge</p>
+      <div class="stats"><span id="floorHeight">8.0 m high</span><span id="floorArea">2,400 m²</span></div>
+    </div>
+    <button id="exploreFloor" class="primary-btn">Enter floor</button>
+  </section>
+
+  <nav class="toolbar glass">
+    <button id="showAll" class="tool active"><span>◉</span>All</button>
+    <button id="hideAbove" class="tool"><span>▱</span>Cut</button>
+    <button id="isolate" class="tool"><span>◇</span>Isolate</button>
+    <button id="explode" class="tool"><span>≋</span>Explode</button>
+    <button id="night" class="tool"><span>☾</span>Night</button>
+  </nav>
+
+  <div id="interiorPanel" class="interior-panel glass hidden">
+    <div class="interior-head">
+      <div>
+        <div class="eyebrow">FURNISHED INTERIOR</div>
+        <h2 id="interiorTitle">Ground Floor</h2>
+      </div>
+      <button id="closeInterior" class="icon-btn">×</button>
+    </div>
+
+    <div class="interior-tabs">
+      <button class="interior-tab active" data-view="design">Design</button>
+      <button class="interior-tab" data-view="structure">Structure</button>
+      <button class="interior-tab" data-view="mep">MEP</button>
+    </div>
+
+    <div id="interiorVisual" class="interior-visual"></div>
+
+    <div class="legend">
+      <span><i class="dot marble"></i>Marble</span>
+      <span><i class="dot structure"></i>Structure</span>
+      <span><i class="dot hvac"></i>HVAC</span>
+      <span><i class="dot electrical"></i>Electrical</span>
+      <span><i class="dot plumbing"></i>Plumbing</span>
+    </div>
+    <p class="note">Conceptual visualization only. Final structural and MEP systems require licensed engineers and project-specific calculations.</p>
+  </div>
+
+  <div id="loading">Loading advanced tower…</div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
